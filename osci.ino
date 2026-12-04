@@ -102,6 +102,9 @@ void setup() {
   pinMode(ENC_BTN, INPUT_PULLUP);
   pinMode(ADC_PIN, INPUT_ANALOG);
   analogReadResolution(12);
+   // Встроенный тестовый генератор 1 кГц (3.3 В) на пине PA8
+  analogWriteFrequency(1000);
+  analogWrite(PA8, 128);
 
   tft.begin();
   tft.setRotation(1);
