@@ -5,15 +5,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: arduino/compile-sketches@v1
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Compile
+        run: |
+          mkdir -p sketch && cp *.ino sketch/sketch.ino
+          P1="https://github.com"
+          P2="BoardManagerFiles/raw/main/"
+          P3="package_stmicroelectronics_index.json"
+          URL="${P1}${P2}${P3}"
+          arduino-cli core update-index --additional-urls "$URL"
+          arduino-cli core install STMicroelectronics:stm32 --additional-urls "$URL"
+          arduino-cli lib install "Adafruit GFX Library" "Adafruit ILI9341"
+          arduino-cli compile --fqbn STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 --output-dir ./out sketch
+      - uses: actions/upload-artifact@v5
         with:
-          fqbn: STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8
-          platforms: |
-            - name: STMicroelectronics:stm32
-              source-url: https://github.com
-          libraries: |
-            - name: Adafruit GFX Library
-            - name: Adafruit ILI9341
-          enable-bin-artifact: true
-          sketch-paths: |
-            - osc.ino
+          name: firmware-bin
+          path: out/sketch.ino.bin
+
