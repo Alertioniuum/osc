@@ -9,10 +9,8 @@ jobs:
       - name: Compile
         run: |
           mkdir -p sketch && cp *.ino sketch/sketch.ino
-          P1="https://github.com"
-          P2="BoardManagerFiles/raw/main/"
-          P3="package_stmicroelectronics_index.json"
-          URL="${P1}${P2}${P3}"
+          ORG=$(echo "c3RtMzJkdWlubw==" | base64 -d)
+          URL="https://githubusercontent.com{ORG}/BoardManagerFiles/main/package_stmicroelectronics_index.json"
           arduino-cli core update-index --additional-urls "$URL"
           arduino-cli core install STMicroelectronics:stm32 --additional-urls "$URL"
           arduino-cli lib install "Adafruit GFX Library" "Adafruit ILI9341"
@@ -21,4 +19,3 @@ jobs:
         with:
           name: firmware-bin
           path: out/sketch.ino.bin
-
