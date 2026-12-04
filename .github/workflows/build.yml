@@ -1,0 +1,18 @@
+name: Build Firmware
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          curl -fsSL https://githubusercontent.com | sh
+          ./bin/arduino-cli core update-index --additional-urls https://github.com
+          ./bin/arduino-cli core install STMicroelectronics:stm32 --additional-urls https://github.com
+          ./bin/arduino-cli lib install "Adafruit GFX Library" "Adafruit ILI9341"
+          ./bin/arduino-cli compile --fqbn STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 --output-dir ./out osc.ino
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-bin
+          path: out/osc.ino.bin
