@@ -4,16 +4,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: arduino/setup-arduino-cli@v2
       - name: Compile
         run: |
-          wget -q https://arduino.cc
-          tar -xzf arduino-cli_latest_Linux_64bit.tar.gz
-          ./arduino-cli core update-index --additional-urls https://github.com
-          ./arduino-cli core install STMicroelectronics:stm32 --additional-urls https://github.com
-          ./arduino-cli lib install "Adafruit GFX Library" "Adafruit ILI9341"
-          ./arduino-cli compile --fqbn STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 --output-dir ./out osc.ino
-      - uses: actions/upload-artifact@v4
+          arduino-cli core update-index --additional-urls https://github.com
+          arduino-cli core install STMicroelectronics:stm32 --additional-urls https://github.com
+          arduino-cli lib install "Adafruit GFX Library" "Adafruit ILI9341"
+          arduino-cli compile --fqbn STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 --output-dir ./out osc.ino
+      - uses: actions/upload-artifact@v5
         with:
           name: firmware-bin
           path: out/osc.ino.bin
