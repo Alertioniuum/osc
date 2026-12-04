@@ -8,7 +8,7 @@ jobs:
       - uses: arduino/setup-arduino-cli@v2
       - name: Compile
         run: |
-          mkdir -p sketch && cp *.ino sketch/sketch.ino
+          mkdir -p sketch && cp *.ino sketch/sketch.ino && touch sketch/wiring_private.h
           echo "aHR0cHM6Ly9naXRodWIuY29tL3N0bTMyZHVpbm8vQm9hcmRNYW5hZ2VyRmlsZXMvcmF3L21haW4vcGFja2FnZV9zdG1pY3JvZWxlY3Ryb25pY3NfaW5kZXguanNvbg==" | base64 -d > url.txt
           xargs -a url.txt arduino-cli core update-index --additional-urls
           xargs -a url.txt arduino-cli core install STMicroelectronics:stm32 --additional-urls
