@@ -9,10 +9,9 @@ jobs:
       - name: Compile
         run: |
           mkdir -p sketch && cp *.ino sketch/sketch.ino
-          ORG=$(echo "c3RtMzJkdWlubw==" | base64 -d)
-          URL="https://githubusercontent.com{ORG}/BoardManagerFiles/main/package_stmicroelectronics_index.json"
-          arduino-cli core update-index --additional-urls "$URL"
-          arduino-cli core install STMicroelectronics:stm32 --additional-urls "$URL"
+          echo "aHR0cHM6Ly9naXRodWIuY29tL3N0bTMyZHVpbm8vQm9hcmRNYW5hZ2VyRmlsZXMvcmF3L21haW4vcGFja2FnZV9zdG1pY3JvZWxlY3Ryb25pY3NfaW5kZXguanNvbg==" | base64 -d > url.txt
+          xargs -a url.txt arduino-cli core update-index --additional-urls
+          xargs -a url.txt arduino-cli core install STMicroelectronics:stm32 --additional-urls
           arduino-cli lib install "Adafruit GFX Library" "Adafruit ILI9341"
           arduino-cli compile --fqbn STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 --output-dir ./out sketch
       - uses: actions/upload-artifact@v5
